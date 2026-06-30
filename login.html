@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login SIKOMDIG</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1b5e20,#43a047);
+}
+
+.box{
+width:380px;
+background:white;
+border-radius:18px;
+padding:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+text-align:center;
+}
+
+h2{
+color:#2e7d32;
+margin-bottom:5px;
+}
+
+p{
+font-size:12px;
+color:#777;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:6px 0;
+border:1px solid #ddd;
+border-radius:10px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.login-btn{background:#2e7d32;color:white;}
+.login-btn:hover{background:#1b5e20;}
+
+.reg-btn{background:#1976d2;color:white;}
+.reg-btn:hover{background:#125aa3;}
+
+.tab{
+display:flex;
+margin-bottom:10px;
+}
+
+.tab button{
+flex:1;
+padding:10px;
+border:none;
+cursor:pointer;
+background:#eee;
+}
+
+.tab button.active{
+background:#2e7d32;
+color:white;
+}
+
+small{
+font-size:11px;
+color:#999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>♻ SIKOMDIG</h2>
+<p>Login & Buat Akun Desa Digital</p>
+
+<div class="tab">
+<button id="tLogin" class="active" onclick="showLogin()">Login</button>
+<button id="tReg" onclick="showRegister()">Daftar</button>
+</div>
+
+<!-- LOGIN -->
+<div id="loginBox">
+
+<input id="loginUser" placeholder="Username">
+<input id="loginPass" type="password" placeholder="Password">
+
+<button class="login-btn" onclick="login()">Masuk</button>
+
+</div>
+
+<!-- REGISTER -->
+<div id="regBox" style="display:none;">
+
+<input id="regUser" placeholder="Buat Username">
+<input id="regPass" type="password" placeholder="Buat Password">
+
+<button class="reg-btn" onclick="register()">Buat Akun</button>
+
+</div>
+
+<small>Akun disimpan di browser (localStorage)</small>
+
+</div>
+
+<script>
+
+/* SWITCH TAB */
+function showLogin(){
+loginBox.style.display="block";
+regBox.style.display="none";
+
+tLogin.classList.add("active");
+tReg.classList.remove("active");
+}
+
+function showRegister(){
+loginBox.style.display="none";
+regBox.style.display="block";
+
+tReg.classList.add("active");
+tLogin.classList.remove("active");
+}
+
+/* DATABASE */
+function getUsers(){
+return JSON.parse(localStorage.getItem("sikomdig_users")) || [];
+}
+
+function saveUsers(data){
+localStorage.setItem("sikomdig_users", JSON.stringify(data));
+}
+
+/* REGISTER */
+function register(){
+
+let u = regUser.value.trim();
+let p = regPass.value.trim();
+
+if(!u || !p){
+alert("Isi semua data!");
+return;
+}
+
+let users = getUsers();
+
+/* anti username sama */
+if(users.find(x => x.user === u)){
+alert("Username sudah dipakai!");
+return;
+}
+
+users.push({
+user:u,
+pass:p
+});
+
+saveUsers(users);
+
+alert("Akun berhasil dibuat!");
+showLogin();
+}
+
+/* LOGIN */
+function login(){
+
+let u = loginUser.value.trim();
+let p = loginPass.value.trim();
+
+let users = getUsers();
+
+let found = users.find(x => x.user === u && x.pass === p);
+
+if(!found){
+alert("Login gagal!");
+return;
+}
+
+/* session */
+localStorage.setItem("sikomdig_session", JSON.stringify({
+login:true,
+user:u,
+time:Date.now()
+}));
+
+alert("Login berhasil!");
+
+window.location.href="index.html";
+
+}
+
+/* AUTO LOGIN */
+if(localStorage.getItem("sikomdig_session")){
+window.location.href="index.html";
+}
+
+</script>
+
+
+</body>
+</html>

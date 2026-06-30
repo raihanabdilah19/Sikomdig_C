@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modul Lengkap Kompos - SIKOMDIG</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:#f4fff8;
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(135deg,#e8fff3,#dff6ff);
+    padding:80px 20px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero h1{
+    font-size:42px;
+    color:#1e7d4f;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    color:#2c3e50;
+    line-height:1.8;
+}
+
+/* FLOAT SHAPE */
+.hero::before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:#2ecc71;
+    opacity:0.15;
+    border-radius:50%;
+    top:-60px;
+    left:-60px;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* ACCORDION CARD */
+.accordion {
+    background:#fff;
+    border-radius:18px;
+    margin-bottom:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.08);
+    overflow:hidden;
+}
+
+/* HEADER */
+.accordion-header {
+    padding:20px;
+    cursor:pointer;
+    font-weight:bold;
+    color:#1e7d4f;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.accordion-header:hover{
+    background:#e8fff3;
+}
+
+/* CONTENT */
+.accordion-content {
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.6s ease;
+    padding:0 20px;
+    background:#fafafa;
+}
+
+.accordion-content p,
+.accordion-content li{
+    color:#2c3e50;
+    line-height:1.8;
+}
+
+/* IMAGE */
+img{
+    width:100%;
+    border-radius:12px;
+    margin:15px 0;
+}
+
+/* STEP */
+.step{
+    background:#e8fff3;
+    padding:15px;
+    border-left:6px solid #2ecc71;
+    margin:10px 0;
+    border-radius:10px;
+}
+
+/* VIDEO */
+.video{
+    position:relative;
+    padding-bottom:56.25%;
+    height:0;
+    margin:15px 0;
+}
+
+.video iframe{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:12px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    background:#1e7d4f;
+    color:#fff;
+    margin-top:50px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+
+<h1>♻ MODUL LENGKAP PUPUK KOMPOS</h1>
+
+<p>
+Belajar lengkap mulai dari pengertian, manfaat, bahan, proses, hingga praktik membuat kompos
+dengan video tutorial dan panduan langkah demi langkah.
+</p>
+
+</div>
+
+<div class="container">
+
+<!-- 1 PENGERTIAN -->
+<div class="accordion">
+<div class="accordion-header" onclick="toggle(this)">
+🌱 1. Pengertian Pupuk Kompos <span>+</span>
+</div>
+
+<div class="accordion-content">
+
+<p>
+Pupuk kompos adalah salah satu bentuk pupuk organik yang dihasilkan melalui proses penguraian bahan-bahan organik
+secara alami oleh mikroorganisme seperti bakteri, jamur, cacing tanah, dan organisme pengurai lainnya. Bahan organik
+yang digunakan dalam pembuatan kompos dapat berasal dari sisa-sisa makhluk hidup seperti daun kering, ranting pohon,
+rumput, sisa sayuran, kulit buah, sisa makanan rumah tangga, hingga limbah pertanian yang sudah tidak terpakai.
+</p>
+
+<p>
+Proses perubahan bahan organik menjadi kompos disebut dekomposisi atau pengomposan. Proses ini terjadi karena adanya
+aktivitas mikroorganisme yang memecah senyawa organik kompleks menjadi senyawa yang lebih sederhana sehingga akhirnya
+menghasilkan material baru yang menyerupai tanah berwarna gelap, bertekstur remah, tidak berbau menyengat, dan kaya
+akan unsur hara penting bagi tanaman.
+</p>
+
+<img src="Asset/58d06e43-bfe3-4c9f-a3fd-04787b0214a9.png">
+
+<p>
+Dalam prosesnya, pengomposan membutuhkan kondisi lingkungan yang ideal seperti adanya oksigen (aerasi yang cukup),
+kelembaban yang seimbang, serta suhu yang stabil. Jika kondisi ini terpenuhi, maka proses penguraian akan berjalan
+lebih cepat dan menghasilkan kompos berkualitas tinggi. Sebaliknya, jika kondisi tidak seimbang seperti terlalu basah
+atau kurang udara, maka proses dapat melambat bahkan menimbulkan bau tidak sedap.
+</p>
+
+<p>
+Secara ilmiah, kompos mengandung berbagai unsur hara makro dan mikro seperti nitrogen (N), fosfor (P), kalium (K),
+kalsium, magnesium, dan unsur lainnya yang sangat dibutuhkan oleh tanaman untuk tumbuh secara optimal. Kandungan ini
+membuat kompos menjadi salah satu alternatif pupuk yang sangat ramah lingkungan dan berkelanjutan dibandingkan pupuk
+kimia sintetis yang berpotensi merusak struktur tanah jika digunakan terus-menerus.
+</p>
+
+<p>
+Pupuk kompos juga memiliki peran penting dalam memperbaiki struktur tanah. Tanah yang keras dan padat dapat menjadi
+lebih gembur dan subur setelah diberikan kompos secara rutin. Hal ini terjadi karena kompos meningkatkan kemampuan
+tanah dalam menyerap air, menyimpan nutrisi, serta meningkatkan aktivitas mikroorganisme tanah yang bermanfaat.
+</p>
+
+<p>
+Selain manfaat terhadap tanah, penggunaan kompos juga memberikan dampak besar terhadap lingkungan. Dengan mengolah
+sampah organik menjadi kompos, jumlah sampah yang dibuang ke tempat pembuangan akhir (TPA) dapat berkurang secara
+signifikan. Hal ini membantu mengurangi pencemaran lingkungan, mengurangi bau tidak sedap, serta mengurangi emisi gas
+metana yang dihasilkan dari pembusukan sampah organik secara tidak terkontrol.
+</p>
+
+<p>
+Dari perspektif keberlanjutan, pupuk kompos merupakan solusi sederhana namun sangat efektif dalam mendukung konsep
+ekonomi sirkular, yaitu mengubah limbah menjadi sumber daya yang memiliki nilai guna. Dalam konteks masyarakat desa,
+penerapan kompos dapat membantu menciptakan kemandirian pupuk, menekan biaya pertanian, serta meningkatkan hasil panen
+secara alami.
+</p>
+
+<p>
+Lebih jauh lagi, pupuk kompos juga memiliki peran edukatif dalam membangun kesadaran masyarakat terhadap pentingnya
+pengelolaan sampah berbasis rumah tangga. Dengan membiasakan diri memilah dan mengolah sampah organik, masyarakat
+tidak hanya menjaga kebersihan lingkungan, tetapi juga turut berkontribusi dalam menjaga keseimbangan ekosistem.
+</p>
+
+<p>
+Dengan demikian, dapat disimpulkan bahwa pupuk kompos bukan hanya sekadar hasil olahan sampah organik, tetapi merupakan
+bentuk inovasi sederhana yang memiliki dampak besar terhadap pertanian, lingkungan, ekonomi, dan keberlanjutan hidup
+manusia di masa depan. Kompos adalah bukti bahwa sesuatu yang dianggap tidak berguna dapat diubah menjadi sumber
+kehidupan baru yang sangat bermanfaat.
+</p>
+
+</div>
+</div>
+
+<!-- 2 MANFAAT -->
+<div class="accordion">
+
+<div class="accordion-header" onclick="toggle(this)">
+🌿 2. Manfaat Pupuk Kompos <span>+</span>
+</div>
+
+<div class="accordion-content">
+
+<p>
+Pupuk kompos merupakan salah satu bentuk pupuk organik yang sangat penting dalam dunia pertanian modern maupun tradisional. Kompos dihasilkan dari proses penguraian bahan-bahan organik seperti daun kering, sisa makanan, rumput, jerami, dan limbah organik lainnya oleh mikroorganisme seperti bakteri, jamur, dan cacing tanah. Proses ini menghasilkan material menyerupai tanah yang kaya akan unsur hara dan sangat bermanfaat bagi kesuburan tanah.
+</p>
+
+<p>
+Dalam beberapa tahun terakhir, penggunaan pupuk kompos semakin dianjurkan karena mampu menjadi solusi atas berbagai masalah lingkungan, seperti penumpukan sampah organik, penurunan kualitas tanah akibat pupuk kimia, serta rendahnya kesadaran pengelolaan limbah rumah tangga. Oleh karena itu, memahami manfaat pupuk kompos menjadi sangat penting bagi masyarakat, pelajar, maupun petani.
+</p>
+
+<img src="Asset/ChatGPT%20Image%20Jun%2015,%202026,%2004_33_20%20PM.png" alt="Proses pembuatan kompos" style="width:100%; border-radius:12px; margin:10px 0;">
+
+<h3>🌱 1. Menyuburkan Tanah Secara Alami</h3>
+<p>
+Salah satu manfaat utama pupuk kompos adalah kemampuannya dalam menyuburkan tanah secara alami. Kompos mengandung unsur hara penting seperti nitrogen (N), fosfor (P), dan kalium (K) yang sangat dibutuhkan oleh tanaman. Selain itu, kompos juga memperbaiki struktur tanah sehingga menjadi lebih gembur dan mudah diolah.
+</p>
+
+<p>
+Tanah yang diberi kompos akan memiliki kehidupan mikroorganisme yang lebih aktif. Mikroorganisme ini membantu proses penguraian bahan organik lebih lanjut dan menjaga keseimbangan nutrisi di dalam tanah. Dengan demikian, tanaman dapat tumbuh lebih sehat, kuat, dan tahan terhadap penyakit.
+</p>
+
+<div style="background:#e8f5e9; padding:10px; border-left:5px solid #2e7d32; margin:10px 0;">
+💡 Tanah yang sehat = Tanaman yang kuat dan produktif
+</div>
+
+<h3>💧 2. Menambah Daya Serap Air Tanah</h3>
+<p>
+Manfaat penting lainnya dari pupuk kompos adalah meningkatkan kemampuan tanah dalam menyerap dan menyimpan air. Kompos membuat struktur tanah menjadi lebih porous (berpori), sehingga air dapat masuk dan tersimpan lebih lama di dalam tanah.
+</p>
+
+<p>
+Hal ini sangat bermanfaat terutama pada musim kemarau, karena tanaman tetap dapat memperoleh cadangan air yang cukup. Selain itu, tanah yang mampu menyerap air dengan baik juga dapat mengurangi risiko banjir akibat aliran air permukaan yang berlebihan.
+</p>
+
+<img src="Asset/ChatGPT%20Image%20Jun%2015,%202026,%2004_37_49%20PM.png" alt="Tanah menyerap air" style="width:100%; border-radius:12px; margin:10px 0;">
+
+<h3>🌾 3. Meningkatkan Hasil Pertanian</h3>
+<p>
+Penggunaan pupuk kompos secara rutin terbukti dapat meningkatkan hasil pertanian. Tanaman yang tumbuh di tanah yang kaya kompos akan memiliki akar yang lebih kuat, daun yang lebih hijau, serta buah atau hasil panen yang lebih berkualitas.
+</p>
+
+<p>
+Tidak hanya meningkatkan jumlah hasil panen, tetapi juga meningkatkan kualitasnya. Sayuran dan buah yang dihasilkan dari tanah berkompos cenderung lebih sehat, lebih alami, dan lebih aman untuk dikonsumsi karena bebas dari bahan kimia berbahaya.
+</p>
+
+<div style="background:#e3f2fd; padding:10px; border-left:5px solid #1565c0; margin:10px 0;">
+🌾 Pertanian sehat dimulai dari tanah yang sehat
+</div>
+
+<h3>♻ 4. Mengurangi Sampah Rumah Tangga</h3>
+<p>
+Salah satu manfaat terbesar pupuk kompos dalam kehidupan sehari-hari adalah kemampuannya mengurangi sampah organik rumah tangga. Sisa makanan, daun kering, kulit buah, dan limbah dapur lainnya sering kali dibuang begitu saja.
+</p>
+
+<p>
+Dengan membuat kompos, sampah tersebut dapat diolah menjadi sesuatu yang bermanfaat. Hal ini tidak hanya mengurangi volume sampah yang dibuang ke tempat pembuangan akhir (TPA), tetapi juga membantu mengurangi pencemaran lingkungan.
+</p>
+
+<img src="Asset/ChatGPT%20Image%20Jun%2015,%202026,%2004_40_34%20PM.png" alt="Pengolahan sampah organik" style="width:100%; border-radius:12px; margin:10px 0;">
+
+<h3>🚫 5. Mengurangi Ketergantungan pada Pupuk Kimia</h3>
+<p>
+Penggunaan pupuk kimia yang berlebihan dapat merusak struktur tanah dalam jangka panjang. Tanah menjadi keras, kurang subur, dan kehilangan mikroorganisme penting. Pupuk kompos hadir sebagai solusi alami untuk mengurangi ketergantungan tersebut.
+</p>
+
+<p>
+Dengan mengganti sebagian pupuk kimia menggunakan kompos, tanah dapat tetap terjaga kesehatannya. Selain itu, biaya pertanian juga menjadi lebih hemat karena kompos dapat dibuat sendiri dari bahan-bahan yang mudah ditemukan di sekitar kita.
+</p>
+
+<div style="background:#fff3e0; padding:10px; border-left:5px solid #ef6c00; margin:10px 0;">
+🚫 Semakin sedikit kimia, semakin sehat tanah jangka panjang
+</div>
+
+<h3>🌍 Dampak Positif bagi Lingkungan</h3>
+<p>
+Selain bermanfaat bagi tanaman, pupuk kompos juga memberikan dampak besar bagi lingkungan. Penggunaan kompos membantu menjaga keseimbangan ekosistem, mengurangi emisi gas rumah kaca dari sampah organik, serta mendukung konsep pertanian berkelanjutan.
+</p>
+
+<p>
+Lingkungan yang dikelola dengan baik akan menciptakan kehidupan yang lebih sehat bagi manusia, hewan, dan tumbuhan. Oleh karena itu, penggunaan pupuk kompos bukan hanya pilihan, tetapi juga tanggung jawab bersama.
+</p>
+
+<img src="Asset/ChatGPT%20Image%20Jun%2015,%202026,%2004_44_14%20PM.png" alt="Lingkungan hijau" style="width:100%; border-radius:12px; margin:10px 0;">
+
+<h3>📌 Kesimpulan</h3>
+<p>
+Pupuk kompos memiliki banyak manfaat yang sangat penting, mulai dari menyuburkan tanah, meningkatkan hasil pertanian, mengurangi sampah, hingga menjaga lingkungan tetap sehat. Dengan memanfaatkan limbah organik menjadi kompos, kita tidak hanya membantu diri sendiri tetapi juga berkontribusi terhadap kelestarian bumi.
+</p>
+
+<p>
+Oleh karena itu, penggunaan pupuk kompos sangat dianjurkan dalam kehidupan sehari-hari, baik di rumah, sekolah, maupun dalam dunia pertanian modern.
+</p>
+
+</div>
+</div>
+
+<!-- 3 VIDEO -->
+<div class="accordion">
+<div class="accordion-header" onclick="toggle(this)">
+🎥 3. Video Tutorial Lengkap Kompos <span>+</span>
+</div>
+
+<div class="accordion-content">
+
+<p>
+Simak video berikut untuk memahami cara membuat kompos dari nol:
+</p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+  <iframe 
+  src="https://www.youtube.com/embed/VKKvQYBpXIc" 
+  allowfullscreen>
+</iframe>
+</div>
+
+<p>
+Video ini menjelaskan langkah praktis yang bisa langsung dipraktikkan di rumah.
+</p>
+
+</div>
+</div>
+
+<!-- 4 BAHAN -->
+<div class="accordion">
+<div class="accordion-header" onclick="toggle(this)">
+🧺 4. Bahan Pembuatan Kompos <span>+</span>
+</div>
+
+<div class="accordion-content">
+
+<p>
+Pembuatan kompos merupakan salah satu cara sederhana untuk mengolah sampah organik menjadi pupuk yang bermanfaat bagi tanaman. 
+Kompos dibuat dari bahan-bahan alami yang mudah ditemukan di sekitar kita, seperti sisa dapur, daun kering, dan rumput.
+Dengan mengolah bahan-bahan ini, kita tidak hanya mengurangi sampah, tetapi juga membantu menjaga kesuburan tanah.
+</p>
+
+<p>
+Agar kompos yang dihasilkan berkualitas baik, diperlukan campuran bahan yang seimbang antara bahan hijau (kaya nitrogen) dan bahan cokelat (kaya karbon). 
+Bahan hijau membantu mempercepat proses pembusukan, sedangkan bahan cokelat menjaga struktur kompos agar tidak terlalu basah dan tetap memiliki udara yang cukup.
+</p>
+
+<div class="step">🍂 Daun kering</div>
+<p>
+Daun kering merupakan bahan utama dalam pembuatan kompos. Daun yang jatuh dari pohon mengandung karbon tinggi yang sangat penting untuk proses penguraian. 
+Selain itu, daun kering membantu menjaga kompos agar tidak terlalu lembek. Agar lebih cepat terurai, daun sebaiknya dicacah menjadi bagian kecil.
+</p>
+
+<div class="step">🍚 Sisa makanan organik</div>
+<p>
+Sisa makanan seperti sayuran, kulit buah, dan sisa nasi dapat digunakan sebagai bahan kompos karena mengandung nitrogen tinggi. 
+Bahan ini sangat baik untuk menyuburkan tanah. Namun, hindari sisa makanan berminyak, daging, atau makanan berlemak karena dapat menimbulkan bau tidak sedap.
+</p>
+
+<div class="step">🌿 Rumput / jerami</div>
+<p>
+Rumput segar dan jerami membantu menjaga kelembapan kompos sekaligus menambah unsur nitrogen. 
+Jerami juga membuat struktur kompos tetap longgar sehingga udara dapat masuk dengan baik. Hal ini sangat penting agar mikroorganisme dapat bekerja secara optimal.
+</p>
+
+<div class="step">🪱 Tanah atau starter kompos</div>
+<p>
+Tanah atau starter kompos berfungsi sebagai sumber mikroorganisme yang mempercepat proses penguraian. 
+Biasanya digunakan EM4 atau kompos jadi yang sudah matang sebagai “pemicu” agar proses fermentasi berjalan lebih cepat dan tidak berbau.
+</p>
+
+<div class="step">💧 Air secukupnya</div>
+<p>
+Air berfungsi menjaga kelembapan kompos. Kondisi ideal kompos adalah lembap seperti spons yang diperas. 
+Jika terlalu kering, proses penguraian melambat. Jika terlalu basah, kompos bisa menjadi busuk dan berbau tidak sedap. Oleh karena itu, air harus digunakan secukupnya saja.
+</p>
+
+<img src="Asset/ChatGPT%20Image%20Jun%2015,%202026,%2005_06_46%20PM.png">
+
+<p>
+Dengan memahami bahan-bahan tersebut, kita dapat membuat kompos yang baik, ramah lingkungan, dan bermanfaat untuk tanaman. 
+Pembuatan kompos juga menjadi langkah sederhana dalam mengurangi sampah rumah tangga dan mendukung kehidupan yang lebih hijau dan berkelanjutan.
+</p>
+
+</div>
+</div>
+
+<!-- 5 CARA -->
+<div class="accordion">
+<div class="accordion-header" onclick="toggle(this)">
+⚙️ 5. Cara Membuat Kompos (STEP DETAIL) <span>+</span>
+</div>
+
+<div class="accordion-content">
+
+<p>
+Membuat kompos merupakan salah satu cara paling sederhana, murah, dan ramah lingkungan untuk mengolah sampah organik menjadi pupuk alami yang sangat bermanfaat bagi kesuburan tanah. Proses ini bekerja melalui penguraian bahan organik oleh mikroorganisme seperti bakteri, jamur, dan organisme kecil lainnya yang secara alami mengubah sampah menjadi tanah yang kaya nutrisi. Selain membantu mengurangi jumlah sampah rumah tangga, pembuatan kompos juga mendukung pertanian berkelanjutan dan menjaga keseimbangan ekosistem. Berikut langkah-langkah lengkapnya:
+</p>
+
+<div class="step">
+<strong>1. Kumpulkan sampah organik rumah tangga</strong><br><br>
+Langkah pertama dalam membuat kompos adalah mengumpulkan bahan-bahan organik yang mudah terurai secara alami. Bahan ini biasanya berasal dari aktivitas sehari-hari di dapur dan halaman rumah, seperti sisa sayuran, kulit buah, daun kering, rumput, ampas kopi, teh celup, serta sisa makanan berbahan nabati.
+<br><br>
+Pengumpulan bahan ini sebaiknya dilakukan secara terpisah dari sampah anorganik. Sampah seperti plastik, kaca, logam, styrofoam, popok sekali pakai, dan minyak tidak boleh dicampurkan karena tidak dapat terurai dan dapat menghambat proses pengomposan. Bahkan, jika tercampur, kualitas kompos akan menurun dan bisa berbahaya bagi tanah.
+<br><br>
+Semakin segar dan bervariasi bahan organik yang dikumpulkan, semakin baik hasil kompos yang akan dihasilkan. Kombinasi antara bahan basah (sisa sayur/buah) dan bahan kering (daun kering/rumput) juga sangat penting untuk menjaga keseimbangan proses penguraian.
+</div>
+
+<div class="step">
+<strong>2. Cacah kecil agar cepat terurai</strong><br><br>
+Setelah bahan organik terkumpul, langkah selanjutnya adalah mencacah atau memotong bahan tersebut menjadi ukuran kecil, idealnya sekitar 1–5 cm. Tujuan utama dari proses ini adalah memperluas permukaan bahan agar mikroorganisme pengurai lebih mudah bekerja.
+<br><br>
+Bahan yang berukuran kecil akan lebih cepat mengalami proses dekomposisi karena panas yang dihasilkan lebih merata dan aktivitas bakteri menjadi lebih optimal. Sebaliknya, bahan yang besar akan membutuhkan waktu lebih lama untuk terurai.
+<br><br>
+Untuk bahan seperti daun kering, sebaiknya diremas, dihancurkan, atau dicabik terlebih dahulu agar lebih mudah menyatu dengan bahan lain. Dengan cara ini, proses fermentasi akan berjalan lebih cepat dan efisien.
+</div>
+
+<div class="step">
+<strong>3. Campurkan dengan tanah atau starter kompos</strong><br><br>
+Langkah berikutnya adalah mencampurkan bahan organik yang sudah dicacah dengan tanah atau starter kompos seperti EM4. Tanah mengandung mikroorganisme alami yang sangat penting dalam mempercepat proses penguraian.
+<br><br>
+Jika menggunakan EM4, cairan ini biasanya dicampur dengan air dan sedikit gula untuk mengaktifkan bakteri pengurai. Campuran tersebut kemudian disemprotkan atau dituangkan secara merata ke seluruh bahan kompos.
+<br><br>
+Proses pencampuran ini sangat penting karena menentukan kualitas fermentasi. Semakin merata campuran antara bahan organik dan mikroorganisme, semakin cepat proses pembentukan kompos terjadi dan semakin baik hasil akhirnya.
+</div>
+
+<div class="step">
+<strong>4. Masukkan ke dalam wadah komposter</strong><br><br>
+Setelah semua bahan tercampur dengan baik, langkah selanjutnya adalah memasukkannya ke dalam wadah komposter. Wadah ini bisa berupa ember berlubang, tong plastik, keranjang kompos, atau lubang tanah yang dibuat khusus.
+<br><br>
+Wadah komposter harus memiliki sirkulasi udara yang baik karena proses pengomposan membutuhkan oksigen (proses aerob). Tanpa oksigen yang cukup, kompos bisa menjadi bau dan prosesnya berubah menjadi anaerob yang kurang efektif.
+<br><br>
+Susunan bahan sebaiknya dibuat berlapis antara bahan basah dan bahan kering. Perbandingan yang ideal adalah seimbang (1:1) agar kelembaban tetap stabil dan proses penguraian berjalan optimal.
+</div>
+
+<div class="step">
+<strong>5. Jaga kelembaban (tidak terlalu basah)</strong><br><br>
+Kelembaban merupakan faktor penting dalam proses pembuatan kompos. Kondisi ideal kompos adalah lembab seperti spons yang diperas—tidak terlalu kering, tetapi juga tidak terlalu basah hingga meneteskan air.
+<br><br>
+Jika kompos terlalu kering, mikroorganisme tidak dapat bekerja secara maksimal sehingga proses menjadi lambat. Sebaliknya, jika terlalu basah, kompos bisa menjadi busuk, berbau tidak sedap, dan kekurangan oksigen.
+<br><br>
+Untuk mengatasi kondisi kering, tambahkan sedikit air atau bahan basah. Jika terlalu basah, tambahkan bahan kering seperti daun kering, kertas, atau serbuk kayu untuk menyerap kelebihan air.
+</div>
+
+<div class="step">
+<strong>6. Aduk setiap 3–7 hari</strong><br><br>
+Pengadukan atau pembalikan kompos secara rutin sangat penting untuk menjaga sirkulasi udara di dalam tumpukan bahan. Oksigen diperlukan agar mikroorganisme tetap aktif dalam proses penguraian.
+<br><br>
+Selain itu, pengadukan juga membantu meratakan suhu dan kelembaban di seluruh bagian kompos sehingga proses fermentasi berjalan lebih merata dan cepat.
+<br><br>
+Jika tidak diaduk, bagian dalam kompos bisa menjadi padat, kekurangan oksigen, dan menyebabkan bau tidak sedap. Oleh karena itu, pengadukan setiap 3–7 hari sangat dianjurkan.
+</div>
+
+<div class="step">
+<strong>7. Tunggu 3–4 minggu hingga matang</strong><br><br>
+Proses pengomposan membutuhkan waktu sekitar 3–4 minggu, tergantung jenis bahan, kelembaban, dan perawatan yang dilakukan. Selama proses ini, suhu kompos biasanya meningkat akibat aktivitas mikroorganisme, kemudian perlahan menurun saat kompos mulai matang.
+<br><br>
+Kompos yang sudah matang memiliki ciri-ciri warna cokelat tua hingga hitam, tekstur remah seperti tanah, tidak berbau menyengat, dan tidak lagi terlihat bentuk asli sampah.
+<br><br>
+Jika kompos masih berbau atau masih terlihat bentuk bahan aslinya, berarti proses belum selesai dan perlu waktu tambahan untuk pematangan.
+</div>
+
+<p>
+Setelah kompos matang, pupuk alami ini dapat langsung digunakan untuk berbagai tanaman seperti sayuran, bunga, maupun tanaman buah. Penggunaan kompos secara rutin membantu meningkatkan kesuburan tanah, memperbaiki struktur tanah agar lebih gembur, serta meningkatkan kemampuan tanah dalam menyimpan air dan nutrisi. Dengan demikian, kompos menjadi solusi sederhana namun sangat efektif untuk mendukung lingkungan yang lebih sehat dan berkelanjutan.
+</p>
+
+<img src="Asset/IMG_2866.PNG">
+
+</div>
+</div>
+
+<!-- 6 PROSES -->
+<div class="accordion">
+<div class="accordion-header" onclick="toggle(this)">
+🔬 6. Proses Terbentuknya Kompos <span>+</span>
+</div>
+
+<div class="accordion-content">
+
+<p>
+Proses penguraian terjadi oleh bakteri dan jamur yang mengubah bahan organik menjadi humus.
+</p>
+
+<img src="Asset/IMG_2867.PNG">
+
+<ul>
+<li>Hari 1–7: Pemanasan awal</li>
+<li>Hari 7–14: Penguraian aktif</li>
+<li>Hari 14–30: Proses pematangan</li>
+</ul>
+
+</div>
+</div>
+
+<!-- 7 CIRI -->
+<div class="accordion">
+<div class="accordion-header" onclick="toggle(this)">
+📌 7. Ciri Kompos Matang <span>+</span>
+</div>
+
+<div class="accordion-content">
+
+<ul>
+<li>✔ Warna coklat kehitaman</li>
+<li>✔ Tidak berbau busuk</li>
+<li>✔ Tekstur seperti tanah</li>
+<li>✔ Tidak panas saat disentuh</li>
+</ul>
+
+<img src="Asset/IMG_2868.PNG">
+
+</div>
+</div>
+
+<!-- 8 PENUTUP -->
+<div class="accordion">
+<div class="accordion-header" onclick="toggle(this)">
+🚀 8. Kesimpulan <span>+</span>
+</div>
+
+<div class="accordion-content">
+
+<p>
+Pembuatan kompos merupakan salah satu langkah sederhana namun memiliki dampak yang sangat besar bagi kehidupan manusia dan lingkungan. Dengan memanfaatkan sampah organik seperti sisa makanan, daun kering, dan limbah dapur, kita sebenarnya sedang melakukan proses daur ulang alami yang sangat bermanfaat. Sampah yang sebelumnya dianggap tidak berguna, justru dapat diubah menjadi sesuatu yang bernilai tinggi yaitu pupuk kompos.
+</p>
+
+<p>
+Melalui proses pengomposan, kita tidak hanya membantu mengurangi jumlah sampah yang menumpuk di tempat pembuangan akhir, tetapi juga berkontribusi dalam mengurangi pencemaran lingkungan, mengurangi bau tidak sedap, serta menekan emisi gas rumah kaca yang dihasilkan dari pembusukan sampah organik secara tidak terkelola. Hal ini menunjukkan bahwa tindakan kecil di rumah dapat memberikan dampak besar bagi bumi kita.
+</p>
+
+<p>
+Selain itu, kompos yang dihasilkan memiliki banyak manfaat bagi pertanian. Tanah menjadi lebih subur, gembur, dan mampu menyimpan air lebih baik. Tanaman pun dapat tumbuh lebih sehat tanpa harus bergantung pada pupuk kimia yang berlebihan. Dengan demikian, penggunaan kompos juga mendukung terciptanya pertanian yang lebih ramah lingkungan dan berkelanjutan.
+</p>
+
+<p>
+Lebih jauh lagi, kebiasaan membuat kompos dapat membentuk pola pikir masyarakat yang lebih peduli terhadap lingkungan. Kesadaran ini sangat penting untuk diwariskan kepada generasi muda agar mereka tumbuh menjadi generasi yang bertanggung jawab dalam menjaga bumi. Jika setiap rumah tangga mulai menerapkan pengolahan sampah organik, maka perubahan besar akan terjadi secara perlahan namun pasti.
+</p>
+
+<p>
+🌱 Oleh karena itu, mari kita mulai dari diri sendiri, dari rumah kita masing-masing. Jangan lagi menganggap sampah organik sebagai masalah, tetapi lihatlah sebagai peluang untuk menciptakan sesuatu yang bermanfaat. Mulailah memilah sampah, mengolahnya menjadi kompos, dan mengajak keluarga serta lingkungan sekitar untuk melakukan hal yang sama.
+</p>
+
+<p>
+💚 Dengan langkah kecil yang kita lakukan hari ini, kita sedang membangun masa depan yang lebih bersih, lebih hijau, dan lebih sehat. Jadilah bagian dari perubahan ini. Karena bumi yang lebih baik bukan hanya harapan, tetapi tanggung jawab kita bersama.
+</p>
+
+<img src="assets/desa-hijau.jpg" alt="Lingkungan Desa Hijau dan Bersih">
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+SIKOMDIG - Desa Cibunian ♻️ | KKM 06 Universitas Islam Bogor
+</footer>
+
+<script>
+function toggle(el){
+    let content = el.nextElementSibling;
+    let icon = el.querySelector("span");
+
+    if(content.style.maxHeight){
+        content.style.maxHeight = null;
+        icon.textContent = "+";
+    }else{
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.textContent = "-";
+    }
+}
+</script>
+
+<script>
+/* =========================
+   LOAD SETTINGS GLOBAL
+========================= */
+
+function loadSettingsGlobal(){
+
+    const settings = JSON.parse(localStorage.getItem("settings")) || {};
+
+    /* ADMIN NAME */
+    const adminNameEl = document.querySelector(".user h4");
+    if(adminNameEl && settings.adminName){
+        adminNameEl.innerText = settings.adminName;
+    }
+
+    /* DARK MODE */
+    if(settings.dark){
+        document.body.classList.add("dark-mode");
+    } else {
+        document.body.classList.remove("dark-mode");
+    }
+
+    /* NOTIF */
+    const notif = document.querySelector(".notif span");
+    if(notif && settings.notif === false){
+        notif.style.display = "none";
+    } else if(notif){
+        notif.style.display = "inline-block";
+    }
+}
+
+/* RUN AUTO */
+document.addEventListener("DOMContentLoaded", loadSettingsGlobal);
+</script>
+
+</body>
+</html>

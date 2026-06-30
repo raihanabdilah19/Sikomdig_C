@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SIKOMDIG - Desa Cibunian</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const session = JSON.parse(localStorage.getItem("sikomdig_session"));
+
+if(!session || !session.login){
+window.location.href = "login.html";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<h2>♻ SIKOMDIG</h2>
+<p>Desa Cibunian</p>
+
+</div>
+
+<ul>
+
+<li class="active">
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="edukasi.html">
+<i class="fa-solid fa-book-open"></i>
+Edukasi
+</a>
+</li>
+
+<li>
+<a href="kompos.html">
+<i class="fa-solid fa-seedling"></i>
+Manfaat Kompos
+</a>
+</li>
+
+<li>
+<a href="jadwal.html">
+<i class="fa-solid fa-calendar-days"></i>
+Penjadwalan
+</a>
+</li>
+
+<li>
+<a href="jadwal.html">
+<i class="fa-solid fa-box"></i>
+Pengambilan Pupuk
+</a>
+</li>
+
+<li>
+<a href="peta.html">
+<i class="fa-solid fa-map-location-dot"></i>
+Peta Komposter
+</a>
+</li>
+
+<li>
+<a href="profil.html">
+<i class="fa-solid fa-building"></i>
+Profil Desa
+</a>
+</li>
+
+<li>
+<a href="setting.html">
+<i class="fa-solid fa-gear"></i>
+Pengaturan
+</a>
+</li>
+
+<li>
+<a href="#" onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+</li>
+
+<script>
+function logout(){
+localStorage.removeItem("sikomdig_session");
+window.location.href="login.html";
+}
+</script>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="content">
+
+<!-- HEADER -->
+
+<div class="topbar">
+
+<div class="menu-toggle" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+</div>
+
+<div class="welcome">
+
+<h1>Selamat Datang di SIKOMDIG 👋</h1>
+
+<p>
+Kelola komposter digital untuk desa yang lebih hijau dan mandiri.
+</p>
+
+</div>
+
+<div class="header-right">
+
+<div class="datetime-box">
+<div id="tanggal"></div>
+<div id="jam"></div>
+</div>
+
+<div class="cuaca">
+
+<div id="weather-icon">☀️</div>
+
+<div>
+<span id="temperature">Loading...</span>
+<br>
+<small id="weather-desc">Mengambil data cuaca...</small>
+</div>
+
+</div>
+
+
+<div class="user">
+
+<div class="user">
+
+<div>
+<h4 id="namaUser">User</h4>
+<p id="roleUser">Pengguna</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h2>Ayo! Olah Sampah</h2>
+
+<h1>
+Jadi Kompos Bermanfaat 🌱
+</h1>
+
+<p>
+Sampah organik hari ini,
+pupuk berkualitas esok hari.
+Mari wujudkan Desa Cibunian
+yang bersih, hijau dan mandiri. 
+</p>
+
+<button onclick="window.location.href='edukasi.html'">
+📖 Pelajari Selengkapnya
+</button>
+
+</div>
+
+<div class="hero-image">
+
+<img src="Asset/KKM_20260618_045355_0000.png">
+
+</div>
+
+</section>
+
+<!-- RINGKASAN -->
+
+<div class="summary-grid">
+
+<div class="summary-card">
+
+<h1>12</h1>
+
+<p>Komposter Aktif</p>
+
+</div>
+
+<div class="summary-card">
+
+<h1>235 Kg</h1>
+
+<p>Sampah Terolah</p>
+
+</div>
+
+<div class="summary-card">
+
+<h1>18 Kg</h1>
+
+<p>Pupuk Kompos</p>
+
+</div>
+
+<div class="summary-card">
+
+<h1>9 Kg</h1>
+
+<p>Pupuk Cair</p>
+
+</div>
+
+</div>
+
+<!-- MANFAAT -->
+
+<div class="feature-grid">
+
+<div class="feature-card">
+
+<h3>♻ Pupuk Kompos</h3>
+
+<p>
+Memperbaiki struktur tanah,
+meningkatkan kesuburan dan
+produktivitas pertanian.
+</p>
+
+<a href="kompos.html">
+Lihat Selengkapnya →
+</a>
+
+</div>
+
+<div class="feature-card">
+
+<h3>🧪 Pupuk Cair</h3>
+
+<p>
+Mudah diserap tanaman,
+mempercepat pertumbuhan
+dan meningkatkan hasil panen.
+</p>
+
+<a href="cair.html">
+Lihat Selengkapnya →
+</a>
+
+</div>
+
+<div class="feature-card">
+
+<h3>🌾 Pupuk Kering</h3>
+
+<p>
+Praktis digunakan dan
+mengandung unsur hara
+yang baik untuk tanaman.
+</p>
+
+<a href="kering.html">
+Lihat Selengkapnya →
+</a>
+
+</div>
+
+<div class="feature-card">
+
+<h3>🐛 Maggot BSF</h3>
+
+<p>
+Mengurai sampah organik
+lebih cepat dan dapat
+menjadi pakan ternak.
+</p>
+
+<a href="maggot.html">
+Lihat Selengkapnya →
+</a>
+
+</div>
+
+</div>
+
+ <!-- INFORMASI -->
+<div class="info-grid">
+
+<div class="card-box">
+
+<h2>📅 Penjadwalan Pengambilan Pupuk</h2>
+
+<table id="jadwalTable">
+
+<tr>
+<th>Tanggal</th>
+<th>Jenis</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td contenteditable="true">10 Mei 2025</td>
+<td contenteditable="true">Pupuk Kompos</td>
+<td contenteditable="true">
+<span class="badge-success">Terjadwal</span>
+</td>
+</tr>
+
+<tr>
+<td contenteditable="true">12 Mei 2025</td>
+<td contenteditable="true">Pupuk Cair</td>
+<td contenteditable="true">
+<span class="badge-success">Terjadwal</span>
+</td>
+</tr>
+
+<tr>
+<td contenteditable="true">14 Mei 2025</td>
+<td contenteditable="true">Pupuk Kering</td>
+<td contenteditable="true">
+<span class="badge-success">Terjadwal</span>
+</td>
+</tr>
+
+</table>
+
+<script>
+
+const tabel =
+document.getElementById("jadwalTable");
+
+/* LOAD */
+document.addEventListener("DOMContentLoaded", function(){
+
+    const data =
+    localStorage.getItem("jadwalPupuk");
+
+    if(data){
+        tabel.innerHTML = data;
+    }
+
+});
+
+/* AUTO SAVE */
+tabel.addEventListener("input", function(){
+
+    localStorage.setItem(
+        "jadwalPupuk",
+        tabel.innerHTML
+    );
+
+});
+
+function tambahBaris(){
+
+    const row =
+    tabel.insertRow(-1);
+
+    row.innerHTML = `
+        <td contenteditable="true">Tanggal Baru</td>
+        <td contenteditable="true">Jenis Pupuk</td>
+        <td contenteditable="true">
+            <span class="badge-success">
+                Terjadwal
+            </span>
+        </td>
+    `;
+
+    localStorage.setItem(
+        "jadwalPupuk",
+        tabel.innerHTML
+    );
+}
+
+</script>
+
+</div>
+
+<div class="card-box">
+
+<h2>🏡 Profil Desa</h2>
+
+<p>
+Desa Cibunian berkomitmen
+mewujudkan desa mandiri
+melalui pengelolaan sampah
+organik berbasis komposter
+digital untuk mendukung
+ketahanan pangan dan
+lingkungan berkelanjutan.
+</p>
+
+<button onclick="window.location.href='profil.html'">
+    Lihat Profil
+</button>
+
+</div>
+
+</div>
+
+<!-- STATUS -->
+
+<div class="bottom-grid">
+
+<div class="card-box">
+
+<h2>📍 Peta Sebaran Komposter</h2>
+
+<div id="map">
+
+    <button onclick="window.location.href='peta.html'">
+            🗺 Buka Peta Lengkap
+        </button>
+
+</div>
+
+
+</div>
+
+<div class="card-box">
+
+<h2>📖 Edukasi Pengomposan</h2>
+
+<p>
+Panduan lengkap pembuatan
+kompos rumah tangga,
+kompos pertanian dan
+budidaya maggot BSF.
+</p>
+
+<button onclick="window.location.href='edukasi.html'">
+📖 Pelajari Selengkapnya
+</button>
+
+</div>
+
+</div>
+
+<section class="ketahanan-pangan">
+
+    <h2>🌾 Statistik Ketahanan Pangan Desa</h2>
+
+    <button class="btn-edit" onclick="toggleEditPangan()">
+        ✏ Edit Data
+    </button>
+
+    <section class="progress-section">
+
+        <h2>Target Ketahanan Pangan 2025</h2>
+
+        <div class="progress-box">
+
+            <p>
+                Pemanfaatan Sampah Organik
+                <span contenteditable="false" class="editable">85</span>%
+            </p>
+
+            <div class="progress">
+                <div class="progress-fill" data-key="sampah" style="width:85%"></div>
+            </div>
+
+        </div>
+
+        <div class="progress-box">
+
+            <p>
+                Produksi Kompos
+                <span contenteditable="false" class="editable">70</span>%
+            </p>
+
+            <div class="progress">
+                <div class="progress-fill" data-key="kompos" style="width:70%"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="pangan-grid">
+
+        <div class="pangan-card">
+            <h1 contenteditable="false" class="angka">150</h1>
+            <p>Keluarga Penerima Pupuk</p>
+        </div>
+
+        <div class="pangan-card">
+            <h1 contenteditable="false" class="angka">85</h1>
+            <p>Pemanfaatan Sampah Organik</p>
+        </div>
+
+        <div class="pangan-card">
+            <h1 contenteditable="false" class="angka">5</h1>
+            <p>Ton Produksi Kompos Tahunan</p>
+        </div>
+
+        <div class="pangan-card">
+            <h1 contenteditable="false" class="angka">45</h1>
+            <p>Ha Lahan Pertanian Terbantu</p>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+let editMode = false;
+
+/* TOGGLE EDIT MODE */
+function toggleEditPangan() {
+
+    editMode = !editMode;
+
+    document.querySelectorAll(".angka, .editable").forEach(el => {
+        el.contentEditable = editMode;
+    });
+
+    if (!editMode) {
+        savePangan();
+        alert("Data berhasil disimpan");
+    } else {
+        alert("Mode edit aktif, silakan ubah data");
+    }
+}
+
+/* SIMPAN DATA */
+function savePangan() {
+
+    const data = {
+
+        keluarga: document.querySelectorAll(".angka")[0].innerText,
+        sampah: document.querySelectorAll(".editable")[0].innerText,
+        kompos: document.querySelectorAll(".editable")[1].innerText,
+        ton: document.querySelectorAll(".angka")[2].innerText,
+        lahan: document.querySelectorAll(".angka")[3].innerText
+
+    };
+
+    localStorage.setItem("panganData", JSON.stringify(data));
+
+}
+
+/* LOAD DATA */
+function loadPangan() {
+
+    const data = JSON.parse(localStorage.getItem("panganData"));
+
+    if (!data) return;
+
+    document.querySelectorAll(".angka")[0].innerText = data.keluarga;
+    document.querySelectorAll(".editable")[0].innerText = data.sampah;
+    document.querySelectorAll(".editable")[1].innerText = data.kompos;
+    document.querySelectorAll(".angka")[2].innerText = data.ton;
+    document.querySelectorAll(".angka")[3].innerText = data.lahan;
+
+}
+
+/* AUTO LOAD */
+document.addEventListener("DOMContentLoaded", loadPangan);
+
+</script>
+
+
+<section class="kontak-section">
+
+    <h2>☎ Hubungi Pengelola</h2>
+
+    <div class="kontak-grid">
+
+        <!-- WHATSAPP -->
+        <div class="kontak-card"
+            onclick="window.open('https://wa.me/6289517923634','_blank')"
+            style="cursor:pointer;">
+
+            <i class="fa-brands fa-whatsapp"></i>
+            <h3>WhatsApp</h3>
+            <p>+62 895-1792-3634</p>
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="kontak-card"
+            onclick="window.location.href='mailto:desacibunian@sikomdig.id'"
+            style="cursor:pointer;">
+
+            <i class="fa-solid fa-envelope"></i>
+            <h3>Email</h3>
+            <p>desacibunian@sikomdig.id</p>
+
+        </div>
+
+        <!-- LOKASI -->
+        <div class="kontak-card"
+            onclick="window.open('https://maps.google.com/?q=Desa+Cibunian','_blank')"
+            style="cursor:pointer;">
+
+            <i class="fa-solid fa-location-dot"></i>
+            <h3>Lokasi</h3>
+            <p>Desa Cibunian</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- TIPS -->
+
+<div class="tips">
+
+<h2>💡 Tips Hari Ini</h2>
+
+<p>
+Aduk kompos setiap 3–7 hari
+agar proses pengomposan
+lebih cepat dan merata.
+</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+Kelola Sampah, Hasilkan Berkah,
+Wujudkan Desa Mandiri dan Lestari
+
+{By KKM 06 Universitas Islam Bogor}
+
+</footer>
+
+</div>
+
+</div>
+
+<button id="scrollTopBtn">
+⬆
+</button>
+
+<script src="script.js"></script>
+
+<script>
+
+/* LOAD DATA */
+document.addEventListener("DOMContentLoaded", function(){
+
+    const data =
+    localStorage.getItem("jadwalPupuk");
+
+    if(data){
+        document.getElementById("jadwalTable").innerHTML = data;
+    }
+
+});
+
+/* SIMPAN DATA */
+function simpanJadwal(){
+
+    const tabel =
+    document.getElementById("jadwalTable");
+
+    localStorage.setItem(
+        "jadwalPupuk",
+        tabel.innerHTML
+    );
+
+    alert("✅ Jadwal berhasil disimpan");
+}
+
+/* TAMBAH BARIS */
+function tambahBaris(){
+
+    const tabel =
+    document.getElementById("jadwalTable");
+
+    const row =
+    tabel.insertRow(-1);
+
+    row.innerHTML = `
+        <td contenteditable="true">Tanggal Baru</td>
+        <td contenteditable="true">Jenis Pupuk</td>
+        <td contenteditable="true">
+            <span class="badge-success">
+                Terjadwal
+            </span>
+        </td>
+    `;
+}
+
+</script>
+
+<script>
+function updateDateTime() {
+
+    const now = new Date();
+
+    const hari = now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+    const jam = now.toLocaleTimeString("id-ID");
+
+    document.getElementById("tanggal").innerText = hari;
+    document.getElementById("jam").innerText = jam;
+}
+
+setInterval(updateDateTime, 1000);
+updateDateTime();
+</script>
+
+<script>
+async function loadCuaca() {
+
+    try {
+
+        // lokasi Cibunian (perkiraan)
+        const lat = -6.7;
+        const lon = 106.6;
+
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+
+        const res = await fetch(url);
+        const data = await res.json();
+
+        const weather = data.current_weather;
+
+        const suhu = weather.temperature;
+
+        document.getElementById("temperature").innerText = suhu + "°C";
+        document.getElementById("weather-desc").innerText = "Cuaca realtime aktif";
+
+        // ICON sederhana
+        let icon = "☀️";
+
+        if (suhu < 20) icon = "❄️";
+        else if (suhu < 28) icon = "⛅";
+        else icon = "☀️";
+
+        document.getElementById("weather-icon").innerText = icon;
+
+    } catch (e) {
+
+        document.getElementById("temperature").innerText = "-";
+        document.getElementById("weather-desc").innerText = "Cuaca gagal dimuat";
+
+    }
+}
+
+loadCuaca();
+</script>
+
+<script>
+/* =========================
+   LOAD SETTINGS GLOBAL
+========================= */
+
+function loadSettingsGlobal(){
+
+    const settings = JSON.parse(localStorage.getItem("settings")) || {};
+
+    /* ADMIN NAME */
+    const adminNameEl = document.querySelector(".user h4");
+    if(adminNameEl && settings.adminName){
+        adminNameEl.innerText = settings.adminName;
+    }
+
+    /* DARK MODE */
+    if(settings.dark){
+        document.body.classList.add("dark-mode");
+    } else {
+        document.body.classList.remove("dark-mode");
+    }
+
+    /* NOTIF */
+    const notif = document.querySelector(".notif span");
+    if(notif && settings.notif === false){
+        notif.style.display = "none";
+    } else if(notif){
+        notif.style.display = "inline-block";
+    }
+}
+
+/* RUN AUTO */
+document.addEventListener("DOMContentLoaded", loadSettingsGlobal);
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const session = JSON.parse(localStorage.getItem("sikomdig_session"));
+
+    // kalau belum login, paksa ke login page
+    if (!session || !session.login) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    // ambil user dari login
+    const user = session.user || "User";
+
+    document.getElementById("namaUser").innerText = user;
+
+    // role otomatis
+    if (user.toLowerCase() === "admin") {
+        document.getElementById("roleUser").innerText = "Super Admin";
+    } else {
+        document.getElementById("roleUser").innerText = "Pengguna Desa";
+    }
+
+});
+</script>
+
+<script>
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("active");
+}
+</script>
+
+<script>
+if(location.hostname==="localhost" || location.hostname==="127.0.0.1"){
+    setInterval(()=>{
+        fetch(location.href,{cache:"no-store"})
+        .then(()=>location.reload());
+    },3000);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Desa Cibunian Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f5f8f5;color:#333}
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(27,94,32,.95);padding:15px 5%}
+nav ul{display:flex;justify-content:center;gap:25px;list-style:none}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+.hero{height:100vh;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('images/desa-cibunian.jpg') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero h1{font-size:60px}
+.hero p{max-width:800px;margin:15px auto}
+.btn{display:inline-block;background:#ffc107;color:#222;padding:14px 28px;border-radius:40px;text-decoration:none;font-weight:700}
+.container{width:90%;max-width:1200px;margin:auto}
+section{padding:80px 0}
+.title{text-align:center;color:#1b5e20;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card{background:#fff;padding:25px;border-radius:20px;box-shadow:0 10px 25px rgba(255, 255, 255, 0.08);transition:.4s}
+.card:hover{transform:translateY(-8px)}
+.stats .card{text-align:center}
+.stats h3{font-size:40px;color:#2e7d32}
+.profile{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:center}
+.profile img{width:100%;border-radius:25px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.team-card{background:#fff;padding:20px;border-radius:20px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+.team-card img{width:130px;height:130px;border-radius:50%;object-fit:cover;margin-bottom:15px}
+.timeline{border-left:4px solid #2e7d32;padding-left:20px}
+.timeline div{margin-bottom:25px;background:#fff;padding:15px;border-radius:15px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:15px;transition:.4s}
+.gallery img:hover{transform:scale(1.05)}
+footer{background:#1b5e20;color:#fff;text-align:center;padding:30px}
+.marquee{background:#ffc107;padding:10px;font-weight:600}
+@media(max-width:768px){
+.hero h1{font-size:38px}
+.profile{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<ul>
+<li><a href="#profil">Profil</a></li>
+<li><a href="#visi">Visi Misi</a></li>
+<li><a href="#struktur">Struktur</a></li>
+<li><a href="#galeri">Galeri</a></li>
+</ul>
+</nav>
+
+<div class="marquee">
+<marquee>Selamat Datang di Website Profil Desa Cibunian | Desa Maju, Mandiri, Sejahtera dan Berwawasan Lingkungan</marquee>
+</div>
+
+<section class="hero">
+<div>
+<h1>🏛️ Desa Cibunian</h1>
+<p>Kecamatan Pamijahan, Kabupaten Bogor, Provinsi Jawa Barat</p>
+<a href="#profil" class="btn">Jelajahi Profil Desa</a>
+</div>
+</section>
+
+<div class="container">
+
+<section id="profil">
+<h2 class="title">Profil Desa</h2>
+<div class="profile">
+<img src="Asset/Kepala%20desa.jpeg" alt="Kepala Desa">
+<div class="card">
+<h3>Kepala Desa Cibunian</h3>
+<p><strong>Raihan Abdilah</strong></p>
+<p>Desa Cibunian merupakan desa yang memiliki potensi besar di bidang pertanian, lingkungan, pemberdayaan masyarakat dan transformasi digital melalui program SIKOMDIG.</p>
+<br>
+<p><strong>Alamat Kantor Desa:</strong><br>
+Desa Cibunian, Kecamatan Pamijahan, Kabupaten Bogor, Jawa Barat, Kode Pos 16812.</p>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<h2 class="title">Statistik Desa</h2>
+<div class="grid">
+<div class="card"><h3>13.070</h3><p>Jumlah Penduduk</p></div>
+<div class="card"><h3>4.077</h3><p>Kepala Keluarga</p></div>
+<div class="card"><h3>5</h3><p>Dusun</p></div>
+<div class="card"><h3>1600+</h3><p>Hektar Wilayah</p></div>
+</div>
+</section>
+
+<section id="visi">
+<h2 class="title">Visi & Misi</h2>
+<div class="grid">
+<div class="card">
+<h3>Visi</h3>
+<p>Mewujudkan Desa Cibunian yang maju, mandiri, sejahtera, religius, berbudaya dan berwawasan lingkungan.</p>
+</div>
+<div class="card">
+<h3>Misi</h3>
+<ul>
+<li>Meningkatkan pelayanan publik.</li>
+<li>Mengembangkan ekonomi masyarakat.</li>
+<li>Meningkatkan kualitas pendidikan.</li>
+<li>Membangun infrastruktur desa.</li>
+<li>Menjaga kelestarian lingkungan.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="struktur">
+<h2 class="title">Struktur Organisasi Desa</h2>
+<div class="team">
+<div class="team-card"><img src="Asset/Kepala%20desa.jpeg"><h3>Raihan Abdilah</h3><p>Kepala Desa</p></div>
+<div class="team-card"><img src="Asset/Sekdes.jpeg"><h3>Irfan Fachrul Rozi</h3><p>Sekretaris Desa</p></div>
+<div class="team-card"><img src="Asset/kasi.jpeg"><h3>Nuril Anwar</h3><p>Kasi Pemerintahan</p></div>
+<div class="team-card"><img src="Asset/kaur.jpeg"><h3>Nama Kaur</h3><p>Kaur Keuangan</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="title">Sejarah Singkat Desa</h2>
+<div class="timeline">
+<div><strong>1950</strong><br>Perkembangan awal wilayah Desa Cibunian.</div>
+<div><strong>1980</strong><br>Peningkatan pembangunan infrastruktur desa.</div>
+<div><strong>2000</strong><br>Penguatan sektor pertanian dan pemberdayaan masyarakat.</div>
+<div><strong>2026</strong><br>Transformasi digital melalui program SIKOMDIG.</div>
+</div>
+</section>
+
+<section id="galeri">
+<h2 class="title">Galeri Desa</h2>
+<div class="gallery">
+<img src="Asset/1.jpeg">
+<img src="Asset/2.jpeg">
+<img src="Asset/3.jpeg">
+<img src="Asset/4.jpeg">
+<img src="Asset/5.jpeg">
+<img src="Asset/6.jpeg">
+</div>
+</section>
+
+<section style="text-align:center">
+<a href="index.html" class="btn">🏠 Kembali ke Dashboard</a>
+</section>
+
+</div>
+
+<footer>
+© 2026 SIKOMDIG Desa Cibunian | Kelola Sampah, Hasilkan Berkah, Wujudkan Desa Mandiri
+</footer>
+
+<script>
+const cards=document.querySelectorAll('.card,.team-card');
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'translateY(0)'}],{duration:700,fill:'forwards'});
+}
+});
+});
+cards.forEach(c=>obs.observe(c));
+</script>
+
+<script>
+/* =========================
+   LOAD SETTINGS GLOBAL
+========================= */
+
+function loadSettingsGlobal(){
+
+    const settings = JSON.parse(localStorage.getItem("settings")) || {};
+
+    /* ADMIN NAME */
+    const adminNameEl = document.querySelector(".user h4");
+    if(adminNameEl && settings.adminName){
+        adminNameEl.innerText = settings.adminName;
+    }
+
+    /* DARK MODE */
+    if(settings.dark){
+        document.body.classList.add("dark-mode");
+    } else {
+        document.body.classList.remove("dark-mode");
+    }
+
+    /* NOTIF */
+    const notif = document.querySelector(".notif span");
+    if(notif && settings.notif === false){
+        notif.style.display = "none";
+    } else if(notif){
+        notif.style.display = "inline-block";
+    }
+}
+
+/* RUN AUTO */
+document.addEventListener("DOMContentLoaded", loadSettingsGlobal);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jadwal Pengambilan Pupuk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#f4fff5,#e8f5e9);
+    min-height:100vh;
+    padding:30px;
+}
+
+/* HEADER */
+
+.hero{
+    background:linear-gradient(135deg,#2e7d32,#66bb6a);
+    color:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    margin-bottom:30px;
+}
+
+.hero h1{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    opacity:.95;
+    font-size:16px;
+}
+
+/* STATISTIK */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card h3{
+    color:#2e7d32;
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.stat-card p{
+    color:#777;
+}
+
+/* CARD */
+
+.card-box{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.section-title{
+    margin-bottom:20px;
+    color:#2e7d32;
+}
+
+/* TABEL */
+
+#jadwalTable{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+#jadwalTable th{
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+}
+
+#jadwalTable td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+#jadwalTable tr:nth-child(even){
+    background:#fafafa;
+}
+
+#jadwalTable tr:hover{
+    background:#f1f8e9;
+}
+
+/* BADGE */
+
+.badge-success{
+    background:#4caf50;
+    color:white;
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* BUTTON */
+
+.btn-jadwal{
+    margin-top:20px;
+    padding:14px 25px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#43a047,#2e7d32);
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-jadwal:hover{
+    transform:translateY(-3px);
+}
+
+.btn-hapus{
+    background:#e53935;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.btn-hapus:hover{
+    background:#c62828;
+}
+
+[contenteditable]{
+    outline:none;
+}
+
+[contenteditable]:focus{
+    background:#fffde7;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:28px;
+}
+
+.card-box{
+    padding:20px;
+}
+
+#jadwalTable{
+    font-size:13px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>🌱 Jadwal Pengambilan Pupuk</h1>
+    <p>
+        Kelola jadwal pengambilan pupuk kompos dan pupuk cair secara mudah dan terorganisir.
+    </p>
+</div>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h3 id="totalJadwal">0</h3>
+        <p>Total Jadwal</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="totalKompos">0</h3>
+        <p>Pupuk Kompos</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="totalCair">0</h3>
+        <p>Pupuk Cair</p>
+    </div>
+
+</div>
+
+<div class="card-box">
+
+<h2 class="section-title">
+📅 Penjadwalan Pengambilan Pupuk
+</h2>
+
+<div style="
+margin-bottom:15px;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+">
+
+<button
+class="btn-jadwal"
+onclick="tambahBaris()">
+➕ Tambah Jadwal Baru
+</button>
+
+<button
+class="btn-hapus"
+onclick="hapusSemua()">
+🗑 Hapus Semua Jadwal
+</button>
+
+</div>
+
+<table id="jadwalTable">
+
+<tr>
+<th>Tanggal</th>
+<th>Jenis</th>
+<th>Status</th>
+<th>Aksi</th>
+</tr>
+
+<tr>
+<td contenteditable="true">10 Mei 2025</td>
+<td contenteditable="true">Pupuk Kompos</td>
+<td>
+<select class="status-select" onchange="ubahStatus(this)">
+<option value="Terjadwal" selected>Terjadwal</option>
+<option value="Selesai">Selesai</option>
+<option value="Dibatalkan">Dibatalkan</option>
+</select>
+</td>
+<td>
+<button class="btn-hapus" onclick="hapusBaris(this)">
+🗑 Hapus
+</button>
+</td>
+</tr>
+
+<tr>
+<td contenteditable="true">12 Mei 2025</td>
+<td contenteditable="true">Pupuk Cair</td>
+<td>
+<select class="status-select" onchange="ubahStatus(this)">
+<option value="Terjadwal" selected>Terjadwal</option>
+<option value="Selesai">Selesai</option>
+<option value="Dibatalkan">Dibatalkan</option>
+</select>
+</td>
+
+<td>
+<button class="btn-hapus" onclick="hapusBaris(this)">
+🗑 Hapus
+</button>
+</td>
+</tr>
+
+</table>
+
+<button class="btn-jadwal" onclick="tambahBaris()">
+➕ Tambah Jadwal Baru
+</button>
+
+</div>
+
+
+<script>
+
+let tabel;
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    tabel = document.getElementById("jadwalTable");
+
+    const data = localStorage.getItem("jadwalPupuk");
+
+    if(data){
+        tabel.innerHTML = data;
+    }
+
+    pasangWarnaStatus();
+    updateStatistik();
+
+});
+
+/* ==========================
+   TAMBAH JADWAL
+========================== */
+
+function tambahBaris(){
+
+    const row = tabel.insertRow(-1);
+
+    row.innerHTML = `
+        <td contenteditable="true">Tanggal Baru</td>
+
+        <td contenteditable="true">Pupuk Kompos</td>
+
+        <td>
+            <select class="status-select" onchange="ubahStatus(this)">
+                <option value="Terjadwal" selected>
+                    Terjadwal
+                </option>
+                <option value="Selesai">
+                    Selesai
+                </option>
+                <option value="Dibatalkan">
+                    Dibatalkan
+                </option>
+            </select>
+        </td>
+
+        <td>
+            <button
+            class="btn-hapus"
+            onclick="hapusBaris(this)">
+                🗑 Hapus
+            </button>
+        </td>
+    `;
+
+    simpanData();
+
+}
+
+/* ==========================
+   HAPUS SATU BARIS
+========================== */
+
+function hapusBaris(btn){
+
+    if(confirm("Hapus jadwal ini?")){
+
+        btn.closest("tr").remove();
+
+        simpanData();
+
+    }
+
+}
+
+/* ==========================
+   HAPUS SEMUA
+========================== */
+
+function hapusSemua(){
+
+    if(confirm("Yakin ingin menghapus semua jadwal?")){
+
+        while(tabel.rows.length > 1){
+            tabel.deleteRow(1);
+        }
+
+        simpanData();
+
+    }
+
+}
+
+/* ==========================
+   STATUS
+========================== */
+
+function ubahStatus(select){
+
+    if(select.value === "Terjadwal"){
+
+        select.style.background = "#4caf50";
+        select.style.color = "white";
+
+    }
+    else if(select.value === "Selesai"){
+
+        select.style.background = "#2196f3";
+        select.style.color = "white";
+
+    }
+    else{
+
+        select.style.background = "#e53935";
+        select.style.color = "white";
+
+    }
+
+    simpanData();
+
+}
+
+function pasangWarnaStatus(){
+
+    document
+    .querySelectorAll(".status-select")
+    .forEach(select=>{
+
+        if(select.value === "Terjadwal"){
+            select.style.background = "#4caf50";
+        }
+
+        if(select.value === "Selesai"){
+            select.style.background = "#2196f3";
+        }
+
+        if(select.value === "Dibatalkan"){
+            select.style.background = "#e53935";
+        }
+
+        select.style.color = "white";
+
+    });
+
+}
+
+/* ==========================
+   STATISTIK
+========================== */
+
+function updateStatistik(){
+
+    const rows =
+    tabel.querySelectorAll("tr");
+
+    let total = 0;
+    let kompos = 0;
+    let cair = 0;
+
+    rows.forEach((row,index)=>{
+
+        if(index === 0) return;
+
+        total++;
+
+        const jenis =
+        row.cells[1]
+        .innerText
+        .toLowerCase()
+        .trim();
+
+        if(jenis.includes("kompos")){
+            kompos++;
+        }
+
+        if(jenis.includes("cair")){
+            cair++;
+        }
+
+    });
+
+    document.getElementById(
+    "totalJadwal"
+    ).innerText = total;
+
+    document.getElementById(
+    "totalKompos"
+    ).innerText = kompos;
+
+    document.getElementById(
+    "totalCair"
+    ).innerText = cair;
+
+}
+
+/* ==========================
+   SIMPAN DATA
+========================== */
+
+function simpanData(){
+
+    localStorage.setItem(
+        "jadwalPupuk",
+        tabel.innerHTML
+    );
+
+    updateStatistik();
+
+}
+
+/* ==========================
+   AUTO SAVE
+========================== */
+
+document.addEventListener(
+"input",
+function(e){
+
+    if(
+        e.target.closest(
+        "#jadwalTable"
+        )
+    ){
+        simpanData();
+    }
+
+});
+
+document.addEventListener(
+"change",
+function(e){
+
+    if(
+        e.target.classList.contains(
+        "status-select"
+        )
+    ){
+        ubahStatus(e.target);
+    }
+
+});
+
+</script>
+
+<style>
+
+.status-select{
+    padding:8px 12px;
+    border:none;
+    border-radius:20px;
+    font-weight:600;
+    color:white;
+    cursor:pointer;
+}
+
+.status-select option{
+    background:white;
+    color:black;
+}
+
+```css
+/* FOOTER */
+
+.footer-section{
+    text-align:center;
+    margin-top:40px;
+}
+
+.btn-dashboard{
+    background:linear-gradient(135deg,#1976d2,#1565c0);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(25,118,210,.3);
+}
+
+.btn-dashboard:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(25,118,210,.4);
+}
+
+footer{
+    margin-top:25px;
+    background:#1b5e20;
+    color:white;
+    text-align:center;
+    padding:20px;
+    border-radius:15px;
+    font-size:14px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+
+<div style="text-align:center; margin-top:30px;">
+
+<button
+class="btn-dashboard"
+onclick="window.location.href='index.html'">
+🏠 Kembali ke Dashboard
+</button>
+
+</div>
+
+<footer>
+© 2026 SIKOMDIG Desa Cibunian |
+Kelola Sampah, Hasilkan Berkah,
+Wujudkan Desa Mandiri
+</footer>
+
+</div>
+
+<script>
+/* =========================
+   LOAD SETTINGS GLOBAL
+========================= */
+
+function loadSettingsGlobal(){
+
+    const settings = JSON.parse(localStorage.getItem("settings")) || {};
+
+    /* ADMIN NAME */
+    const adminNameEl = document.querySelector(".user h4");
+    if(adminNameEl && settings.adminName){
+        adminNameEl.innerText = settings.adminName;
+    }
+
+    /* DARK MODE */
+    if(settings.dark){
+        document.body.classList.add("dark-mode");
+    } else {
+        document.body.classList.remove("dark-mode");
+    }
+
+    /* NOTIF */
+    const notif = document.querySelector(".notif span");
+    if(notif && settings.notif === false){
+        notif.style.display = "none";
+    } else if(notif){
+        notif.style.display = "inline-block";
+    }
+}
+
+/* RUN AUTO */
+document.addEventListener("DOMContentLoaded", loadSettingsGlobal);
+</script>
+
+</body>
+</html>
